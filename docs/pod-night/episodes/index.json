@@ -1,0 +1,45 @@
+[
+ {
+  "n": 1,
+  "file": "pod-night-1.json",
+  "title": "One Goblin Short",
+  "blurb": "A dragon, an arsonist, a brawler and a pile of legends. Somebody at this table is about to wish they had one more goblin.",
+  "sub": "10 minutes, 9 rounds",
+  "cmds": [
+   "Smaug the Magnificent",
+   "Purphoros, God of the Forge",
+   "Jodah, the Unifier",
+   "Grand Warlord Radha"
+  ],
+  "cast": [
+   {
+    "name": "Desmond",
+    "role": "The Collector",
+    "look": "desmond",
+    "color": "#ff4b30",
+    "bio": "Collects Treasure, grudges and very good jackets. Has never once called it hoarding."
+   },
+   {
+    "name": "Mags",
+    "role": "The Arsonist",
+    "look": "mags",
+    "color": "#ffae2b",
+    "bio": "Doesn’t attack. Just keeps putting things on the table while everyone else gets slightly more on fire."
+   },
+   {
+    "name": "Theo",
+    "role": "The Optimist",
+    "look": "theo",
+    "color": "#5fb0ff",
+    "bio": "Believes in his deck more than anyone else does. Apologizes when it works."
+   },
+   {
+    "name": "Bex",
+    "role": "The Brawler",
+    "look": "bex",
+    "color": "#4be06a",
+    "bio": "Turns creatures sideways and asks questions later. Usually the question is “who’s next?”"
+   }
+  ]
+ }
+]

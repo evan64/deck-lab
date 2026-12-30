@@ -24,7 +24,7 @@ let ana=null;const wav=new Uint8Array(512);/** How open the speaker's mouth is, 
 export function mouth(){if(!ana)return 0;ana.getByteTimeDomainData(wav);let m=0;for(const v of wav)m=Math.max(m,Math.abs(v-128));return Math.min(1,m/62)}
 export const live=()=>!!(bank&&A&&A.state==='running'&&on.voice);
 let bank=null,cur=null,until=0,turnNo=0;
-export async function record(v){bank=null;if(!v)return;bank={b:new ArrayBuffer(0),lines:{},done:new Map()};const r=await fetch(v.data||'films/'+v.file);if(!r.ok)throw new Error('voices');bank={b:await r.arrayBuffer(),lines:v.lines,done:new Map()}}
+export async function record(v){bank=null;if(!v)return;bank={b:new ArrayBuffer(0),lines:{},done:new Map()};const r=await fetch(v.data||(v.dir||'films/')+v.file);if(!r.ok)throw new Error('voices');bank={b:await r.arrayBuffer(),lines:v.lines,done:new Map()}}
 export const recorded=()=>!!bank;
 const clip=k=>{const l=bank.lines[k];if(!l||!A)return null;if(!bank.done.has(k))bank.done.set(k,A.decodeAudioData(bank.b.slice(l[0],l[0]+l[1])).catch(()=>null));return bank.done.get(k)};
 function cut(){turnNo++;if(cur){try{cur.stop()}catch(e){}cur=null}until=0;if(A)musicG.gain.setTargetAtTime(on.music?.5:0,A.currentTime,.25)}
