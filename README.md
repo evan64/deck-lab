@@ -10,6 +10,8 @@ Each game is played in [Forge](https://github.com/Card-Forge/forge) with AI pilo
 
 Several games were played for each matchup, and the closest or swingiest one became the film. So the films are for fun and don't show which deck is stronger.
 
+**Pod Night** is the scripted show: one real 4-player game told with invented pilots, interviews, board checks and a narrator. Each line in `episodes/` is tied to an exact moment in the recording.
+
 - `docs/` is the website (GitHub Pages). `docs/films/` holds the recordings and their commentary.
 - `src/` is the readable source for the website's code.
 - `recorder/` is the program that runs inside Forge.

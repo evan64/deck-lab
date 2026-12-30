@@ -1,5 +1,17 @@
 [
 {
+"file": "pod-night-1.json",
+"title": "One Goblin Short",
+"ep": "Pod Night, episode 1",
+"sub": "4 players, 9 rounds, 10 minutes. Smaug vs Purphoros vs Jodah vs Radha",
+"cmds": [
+"Smaug the Magnificent",
+"Purphoros, God of the Forge",
+"Jodah, the Unifier",
+"Grand Warlord Radha"
+]
+},
+{
 "file": "sophia-vs-cats.json",
 "title": "Sophia vs Arahbo",
 "sub": "14 rounds",

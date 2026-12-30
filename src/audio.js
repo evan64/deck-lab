@@ -20,12 +20,15 @@ export function tick(danger){if(!A||A.state!=='running')return;while(next<A.curr
 let vs=[],busy=0;export function voices(){if(!window.speechSynthesis)return;const all=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));const nat=all.filter(v=>/natural|online/i.test(v.name));const l=nat.length>1?nat:all;vs=[l.find(v=>/guy|david|male|mark|george/i.test(v.name)&&!/female/i.test(v.name))||l[0],l.find(v=>/aria|zira|jenny|female|hazel|susan/i.test(v.name))||l[1]||l[0]]}
 if(window.speechSynthesis){voices();speechSynthesis.onvoiceschanged=voices}
 // Recorded commentary: one file holds every line of a film, back to back, and "lines" says where each one is.
+let ana=null;const wav=new Uint8Array(512);/** How open the speaker's mouth is, from the sound itself. */
+export function mouth(){if(!ana)return 0;ana.getByteTimeDomainData(wav);let m=0;for(const v of wav)m=Math.max(m,Math.abs(v-128));return Math.min(1,m/62)}
+export const live=()=>!!(bank&&A&&A.state==='running'&&on.voice);
 let bank=null,cur=null,until=0,turnNo=0;
 export async function record(v){bank=null;if(!v)return;bank={b:new ArrayBuffer(0),lines:{},done:new Map()};const r=await fetch(v.data||'films/'+v.file);if(!r.ok)throw new Error('voices');bank={b:await r.arrayBuffer(),lines:v.lines,done:new Map()}}
 export const recorded=()=>!!bank;
 const clip=k=>{const l=bank.lines[k];if(!l||!A)return null;if(!bank.done.has(k))bank.done.set(k,A.decodeAudioData(bank.b.slice(l[0],l[0]+l[1])).catch(()=>null));return bank.done.get(k)};
 function cut(){turnNo++;if(cur){try{cur.stop()}catch(e){}cur=null}until=0;if(A)musicG.gain.setTargetAtTime(on.music?.5:0,A.currentTime,.25)}
-function sayClip(who,text,force){if(!A||!on.voice)return;if(speaking()&&!force)return;cut();const c=clip(who+'|'+text);if(!c)return;const me=turnNo;until=A.currentTime+.6;c.then(b=>{if(me!==turnNo)return;if(!b){until=0;return}const s=A.createBufferSource(),g=A.createGain();g.gain.value=1.5;s.buffer=b;s.connect(g);g.connect(out);s.start();cur=s;until=A.currentTime+b.duration;if(on.music)musicG.gain.setTargetAtTime(.24,A.currentTime,.08);s.onended=()=>{if(cur===s)cut()}})}
+function sayClip(who,text,force){if(!A||!on.voice)return;if(speaking()&&!force)return;cut();const c=clip(who+'|'+text);if(!c)return;const me=turnNo;until=A.currentTime+.6;c.then(b=>{if(me!==turnNo)return;if(!b){until=0;return}const s=A.createBufferSource(),g=A.createGain();g.gain.value=1.5;s.buffer=b;s.connect(g);g.connect(out);if(!ana){ana=A.createAnalyser();ana.fftSize=512}g.connect(ana);s.start();cur=s;until=A.currentTime+b.duration;if(on.music)musicG.gain.setTargetAtTime(.24,A.currentTime,.08);s.onended=()=>{if(cur===s)cut()}})}
 export function say(who,text,force){if(bank)return sayClip(who,text,force);if(!on.voice||!window.speechSynthesis||!vs[0])return;if(speechSynthesis.speaking){if(!force)return;speechSynthesis.cancel()}const u=new SpeechSynthesisUtterance(text);u.voice=vs[who];u.rate=who?1.12:1.2;u.pitch=who?1.05:.95;u.volume=1;speechSynthesis.speak(u)}
 export const speaking=()=>bank?!!(on.voice&&A&&A.currentTime<until):!!(on.voice&&window.speechSynthesis&&vs[0]&&speechSynthesis.speaking);
 export function hush(){cut();if(window.speechSynthesis)speechSynthesis.cancel()}

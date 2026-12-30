@@ -1,4 +1,4 @@
-import {Stage} from './stage.js';import {Film} from './film.js';import * as snd from './audio.js';import * as web from './web.js';
+import {Stage} from './stage.js';import {Film} from './film.js';import {Episode} from './episode.js';import * as snd from './audio.js';import * as web from './web.js';
 const WEB=window.CLASH||null; // set only on the public website
 
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),Q=new URLSearchParams(location.search),TEST=Q.has('test');
@@ -7,12 +7,13 @@ function stage(){if(st)return st;try{st=new Stage($('stage'))}catch(e){$('err').
   const loop=t=>{raf=requestAnimationFrame(loop);const dt=Math.min(.1,(t-last)/1000);if(!TEST&&film&&!document.hidden)st.tune(t-last);last=t;if(!paused&&!TEST){st.update(dt);snd.tick(film&&film.danger)}if(!TEST)st.render()};raf=requestAnimationFrame(loop);
   window.__q=()=>[st.q,st.fa];if(TEST){window.__adv=async(s,fps=20)=>{const N=Math.round(s*fps);for(let i=0;i<N;i++){st.update(1/fps);for(let k=0;k<4;k++)await Promise.resolve();if(i%3===0)await new Promise(r=>setTimeout(r,0))}st.render()};window.__st=()=>st;window.__film=()=>film}return st}
 const LEN={short:90,standard:200,long:420,full:9999};
-function play(d,o={}){data=d;stage();if(film)film.destroy();snd.start();paused=false;$('pp').textContent='Pause';document.body.className=WEB?'web playing':'playing';$('stage').classList.add('on');const len=o.len||$('len')?.value||store.get('len','standard');film=new Film(st,d,{length:LEN[len]||200,pick:picked,skipIntro:o.skipIntro,fast:TEST,test:TEST,noReplay:o.noReplay,collect:o.collect});film.speed=1;st.ts=1;window.__done=false;film.done=()=>{window.__done=true};film.run().catch(e=>{if(!film.stop){console.error(e);window.__err=e.stack;alert('The film hit a problem: '+e.message)}});
-  document.title=d.players.map(p=>p.cmd.split(',')[0]).join(' vs ')}
+function play(d,o={}){data=d;stage();if(film)film.destroy();snd.start();paused=false;$('pp').textContent='Pause';document.body.className=WEB?'web playing':'playing';$('stage').classList.add('on');const len=o.len||$('len')?.value||store.get('len','standard');document.body.classList.toggle('episode',!!d.script);$('sk').textContent=d.script?'Skip ahead':'Next big moment';film=new(d.script?Episode:Film)(st,d,{length:LEN[len]||200,pick:picked,skipIntro:o.skipIntro,fast:TEST,test:TEST,noReplay:o.noReplay,collect:o.collect});film.speed=1;st.ts=1;window.__done=false;film.done=()=>{window.__done=true};film.run().catch(e=>{if(!film.stop){console.error(e);window.__err=e.stack;alert('The film hit a problem: '+e.message)}});
+  document.title=d.script?d.script.show+': '+d.script.title:d.players.map(p=>p.cmd.split(',')[0]).join(' vs ')}
 /** Loads the recorded commentary, then starts. Sound has to be switched on by the click itself. */
 async function begin(d,o){snd.start();try{await snd.record(d.voice)}catch(e){console.warn('Commentary unavailable',e)}play(d,o)}
+const d_ep=()=>!!(data&&data.script);
 $('pp').onclick=()=>{paused=!paused;snd.pause(paused);$('pp').textContent=paused?'Play':'Pause'};
-$('sk').onclick=()=>{if(film){snd.hush();film.skip=true;st.ts=film.i==null?16:1;for(const j of st.jobs)j.at=Math.min(j.at,st.time+.05)}};
+$('sk').onclick=()=>{if(film){snd.hush();if(d_ep()&&film.i==null&&!film.cueing)return;film.skip=true;st.ts=film.i==null&&!d_ep()?16:1;for(const j of st.jobs)j.at=Math.min(j.at,st.time+.05)}};
 $('sp').onclick=()=>{if(!film)return;film.speed=film.speed===1?1.5:film.speed===1.5?2:1;st.ts=film.speed;$('sp').textContent=film.speed+'×'};
 for(const k of['voice','music','fx']){const b=$('t-'+k);const s=v=>{snd.toggle(k,v);b.setAttribute('aria-pressed',v);store.set(k,v)};s(store.get(k,true));b.onclick=()=>s(!snd.state[k])}
 $('fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});
@@ -46,7 +47,7 @@ function setup(){
   async function openFilm(f){picked=null;ctl=new AbortController();const me=ctl;document.body.className='web loading';$('begin').hidden=true;picks(f.players);if(!f.art||!Object.keys(f.art).length){$('ld').textContent='Collecting card art…';await web.gather(f,m=>$('ld').textContent=m)}if(!me.signal.aborted)go(f)}
   async function gallery(){if(TEST){window.__play=play;window.__ready=true}document.body.classList.add('web');$('setup').querySelector('h1').textContent='Commander duels';$('setup').querySelector('.sub').textContent='Real matches between Commander decks, played by AI and turned into short films. Pick one and call the winner.';$('new').textContent='More films';$('lenbox').append($('len').parentElement);let list=[];
     $('openf').onclick=()=>{const x=document.createElement('input');x.type='file';x.accept='.html,.json';x.onchange=async()=>{try{await openFilm(web.parseFilm(await x.files[0].text()))}catch(e){$('err2').textContent='That file isn’t a saved film.'}};x.click()};
-    const show=()=>{const w=$('who').value,l=list.filter(f=>!w||f.cmds.includes(w));$('films').innerHTML=l.map(f=>`<button data-film="${esc(f.file)}"><span class="arts">${f.cmds.map(c=>`<i data-c="${esc(c)}"></i>`).join('')}</span><b>${esc(f.title)}</b><span class="s">${esc(f.sub)}</span></button>`).join('');paint()};
+    const show=()=>{const w=$('who').value,l=list.filter(f=>!w||f.cmds.includes(w));$('films').innerHTML=l.map(f=>`<button data-film="${esc(f.file)}"${f.ep?' class="ep"':''}><span class="arts">${f.cmds.map(c=>`<i data-c="${esc(c)}"></i>`).join('')}</span>${f.ep?`<em>${esc(f.ep)}</em>`:''}<b>${esc(f.title)}</b><span class="s">${esc(f.sub)}</span></button>`).join('');paint()};
     let art={};const paint=()=>{for(const i of $('films').querySelectorAll('i')){const a=art[i.dataset.c];if(a)i.style.backgroundImage=`url("${a.c}")`}};
     try{const r=await fetch('films/index.json');if(!r.ok)throw 0;list=await r.json()}catch(e){$('err2').textContent='The films didn’t load. Refresh the page to try again.';return}
     const all=[...new Set(list.flatMap(f=>f.cmds))].sort();$('who').innerHTML='<option value="">All decks</option>'+all.map(c=>`<option>${esc(c)}</option>`).join('');$('who').onchange=show;show();

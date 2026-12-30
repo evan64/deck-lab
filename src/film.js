@@ -65,7 +65,7 @@ export class Film{
       else{x=this.stack.get(c.i);if(x){this.stack.delete(c.i);x.mode='rest';x.stiff=fast?14:8;x.set(c);this.E.set(c.i,x);if(!fast)this.slam=x}else{const n=(from||this.nexus(c.o)).clone();n.y=1.5;x=st.add(c,c.tok?n.add(V(R(-1,1),0,R(-1,1))):n);x.g.scale.setScalar(.05);x.stiff=fast?13:8;this.E.set(c.i,x);born++;if(!fast&&c.tok)x.u.flash.value=.9}}}
     for(const p of e.pl||[]){this.hand[p.s]=p.hand;this.life[p.s]=p.life}this.mom(e.mo);this.layout();if(!fast&&born>1)snd.fx('spell',.4,'W');this.hud()}
   // life totals count down on screen
-  count(s,to,d=.6){const a=this.shown[s];this.life[s]=to;this.st.tween(d,k=>{this.shown[s]=lerp(a,to,k);this.hud()},ease.out);const el=$('pl'+s);el.classList.remove('jolt');void el.offsetWidth;if(to<a)el.classList.add('jolt')}
+  count(s,to,d=.6){const a=this.shown[s];this.life[s]=to;const me=(this.cn=this.cn||[])[s]=(this.cn[s]||0)+1;this.st.tween(d,k=>{if(this.cn[s]!==me)return;this.shown[s]=lerp(a,to,k);this.hud()},ease.out);const el=$('pl'+s);el.classList.remove('jolt');void el.offsetWidth;if(to<a)el.classList.add('jolt')}
   mood(){const alive=this.life.filter((l,i)=>!this.out[i]),m=Math.min(...alive.map((l,i)=>l));this.danger=m<=10&&m>0;this.st.grade.uniforms.danger.value=lerp(this.st.grade.uniforms.danger.value,this.danger?.3*(1-m/14):0,.05);snd.level.v=this.finale?3:this.danger?2.2:clamp(this.round/7,.3,1.6);this.st.hot=this.finale?1.2:this.danger?.6:.1}
 
   // ================= the show =================
