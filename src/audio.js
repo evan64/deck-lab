@@ -2,7 +2,7 @@
 let A=null,out,musicG,fxG,noise,on={music:true,fx:true,voice:true};export const level={v:0};let next=0,beat=0,heart=0;
 export function start(){if(A){A.resume();return}try{A=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}const c=A.createDynamicsCompressor();c.threshold.value=-16;c.ratio.value=5;out=A.createGain();out.gain.value=.8;out.connect(c);c.connect(A.destination);musicG=A.createGain();musicG.gain.value=.5;musicG.connect(out);fxG=A.createGain();fxG.connect(out);
   noise=A.createBuffer(1,A.sampleRate*2,A.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;next=A.currentTime+.1}
-export function toggle(k,v){on[k]=v;if(A&&k==='music')musicG.gain.setTargetAtTime(v?.5:0,A.currentTime,.1);if(k==='voice'&&!v&&window.speechSynthesis)speechSynthesis.cancel()}
+export function toggle(k,v){on[k]=v;if(A&&k==='music')musicG.gain.setTargetAtTime(v?.5:0,A.currentTime,.1);if(k==='voice'&&!v)hush()}
 export const state=on;export function pause(p){if(!A)return;p?A.suspend():A.resume();if(window.speechSynthesis)p?speechSynthesis.pause():speechSynthesis.resume()}
 function env(g,t,a,d,v){g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d)}
 function tone(f0,f1,d,v,type='sine',dest=fxG,t=A.currentTime,a=.005){const o=A.createOscillator(),g=A.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+d);env(g,t,a,d,v);o.connect(g);g.connect(dest);o.start(t);o.stop(t+a+d+.05)}
@@ -19,6 +19,13 @@ export function tick(danger){if(!A||A.state!=='running')return;while(next<A.curr
   if(danger&&A.currentTime>heart){heart=A.currentTime+.95;tone(62,38,.16,.7);tone(56,34,.16,.5,'sine',fxG,A.currentTime+.2)}}
 let vs=[],busy=0;export function voices(){if(!window.speechSynthesis)return;const all=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));const nat=all.filter(v=>/natural|online/i.test(v.name));const l=nat.length>1?nat:all;vs=[l.find(v=>/guy|david|male|mark|george/i.test(v.name)&&!/female/i.test(v.name))||l[0],l.find(v=>/aria|zira|jenny|female|hazel|susan/i.test(v.name))||l[1]||l[0]]}
 if(window.speechSynthesis){voices();speechSynthesis.onvoiceschanged=voices}
-export function say(who,text,force){if(!on.voice||!window.speechSynthesis||!vs[0])return;if(speechSynthesis.speaking){if(!force)return;speechSynthesis.cancel()}const u=new SpeechSynthesisUtterance(text);u.voice=vs[who];u.rate=who?1.12:1.2;u.pitch=who?1.05:.95;u.volume=1;speechSynthesis.speak(u)}
-export const speaking=()=>!!(on.voice&&window.speechSynthesis&&vs[0]&&speechSynthesis.speaking);
-export function hush(){if(window.speechSynthesis)speechSynthesis.cancel()}
+// Recorded commentary: one file holds every line of a film, back to back, and "lines" says where each one is.
+let bank=null,cur=null,until=0,turnNo=0;
+export async function record(v){bank=null;if(!v)return;bank={b:new ArrayBuffer(0),lines:{},done:new Map()};const r=await fetch(v.data||'films/'+v.file);if(!r.ok)throw new Error('voices');bank={b:await r.arrayBuffer(),lines:v.lines,done:new Map()}}
+export const recorded=()=>!!bank;
+const clip=k=>{const l=bank.lines[k];if(!l||!A)return null;if(!bank.done.has(k))bank.done.set(k,A.decodeAudioData(bank.b.slice(l[0],l[0]+l[1])).catch(()=>null));return bank.done.get(k)};
+function cut(){turnNo++;if(cur){try{cur.stop()}catch(e){}cur=null}until=0;if(A)musicG.gain.setTargetAtTime(on.music?.5:0,A.currentTime,.25)}
+function sayClip(who,text,force){if(!A||!on.voice)return;if(speaking()&&!force)return;cut();const c=clip(who+'|'+text);if(!c)return;const me=turnNo;until=A.currentTime+.6;c.then(b=>{if(me!==turnNo)return;if(!b){until=0;return}const s=A.createBufferSource(),g=A.createGain();g.gain.value=1.5;s.buffer=b;s.connect(g);g.connect(out);s.start();cur=s;until=A.currentTime+b.duration;if(on.music)musicG.gain.setTargetAtTime(.24,A.currentTime,.08);s.onended=()=>{if(cur===s)cut()}})}
+export function say(who,text,force){if(bank)return sayClip(who,text,force);if(!on.voice||!window.speechSynthesis||!vs[0])return;if(speechSynthesis.speaking){if(!force)return;speechSynthesis.cancel()}const u=new SpeechSynthesisUtterance(text);u.voice=vs[who];u.rate=who?1.12:1.2;u.pitch=who?1.05:.95;u.volume=1;speechSynthesis.speak(u)}
+export const speaking=()=>bank?!!(on.voice&&A&&A.currentTime<until):!!(on.voice&&window.speechSynthesis&&vs[0]&&speechSynthesis.speaking);
+export function hush(){cut();if(window.speechSynthesis)speechSynthesis.cancel()}

@@ -1,1 +1,221 @@
-[{"file": "talrand-vs-baru.json", "title": "Talrand vs Baru", "sub": "2 players, 10 rounds"}, {"file": "vivi-vs-smaug.json", "title": "Vivi Ornitier vs Smaug the Magnificent", "sub": "2 players, 9 rounds"}, {"file": "sai-vs-giada-vs-purphoros.json", "title": "Sai vs Giada vs Purphoros", "sub": "3 players, 6 rounds"}, {"file": "four-player-pod.json", "title": "Atla Palani vs Mazirek vs Uril vs Y'shtola", "sub": "4 players, 13 rounds"}]
+[
+{
+"file": "sophia-vs-cats.json",
+"title": "Sophia vs Arahbo",
+"sub": "14 rounds",
+"cmds": [
+"Sophia, Dogged Detective",
+"Arahbo, Roar of the World"
+]
+},
+{
+"file": "smaug-vs-purphoros.json",
+"title": "Smaug the Magnificent vs Purphoros",
+"sub": "8 rounds",
+"cmds": [
+"Smaug the Magnificent",
+"Purphoros, God of the Forge"
+]
+},
+{
+"file": "vivi-vs-zara.json",
+"title": "Vivi Ornitier vs Zara",
+"sub": "11 rounds",
+"cmds": [
+"Vivi Ornitier",
+"Zara, Renegade Recruiter"
+]
+},
+{
+"file": "giada-vs-vincent.json",
+"title": "Giada vs Vincent Valentine",
+"sub": "9 rounds",
+"cmds": [
+"Giada, Font of Hope",
+"Vincent Valentine"
+]
+},
+{
+"file": "sai-vs-reyav-master-smith.json",
+"title": "Sai vs Reyav",
+"sub": "12 rounds",
+"cmds": [
+"Sai, Master Thopterist",
+"Reyav, Master Smith"
+]
+},
+{
+"file": "vito-vs-mazirek.json",
+"title": "Vito vs Mazirek",
+"sub": "12 rounds",
+"cmds": [
+"Vito, Thorn of the Dusk Rose",
+"Mazirek, Kraul Death Priest"
+]
+},
+{
+"file": "vincent-vs-warrior-of-light.json",
+"title": "Vincent Valentine vs Jodah",
+"sub": "12 rounds",
+"cmds": [
+"Vincent Valentine",
+"Jodah, the Unifier"
+]
+},
+{
+"file": "radha-vs-felothar.json",
+"title": "Grand Warlord Radha vs Felothar the Steadfast",
+"sub": "11 rounds",
+"cmds": [
+"Grand Warlord Radha",
+"Felothar the Steadfast"
+]
+},
+{
+"file": "gisa-and-geralf-vs-moira-and-teshar.json",
+"title": "Gisa and Geralf vs Moira and Teshar",
+"sub": "10 rounds",
+"cmds": [
+"Gisa and Geralf",
+"Moira and Teshar"
+]
+},
+{
+"file": "atla-vs-baru.json",
+"title": "Atla Palani vs Baru",
+"sub": "8 rounds",
+"cmds": [
+"Atla Palani, Nest Tender",
+"Baru, Wurmspeaker"
+]
+},
+{
+"file": "giada-vs-terra.json",
+"title": "Giada vs Terra",
+"sub": "9 rounds",
+"cmds": [
+"Giada, Font of Hope",
+"Terra, Herald of Hope"
+]
+},
+{
+"file": "talrand-vs-jon.json",
+"title": "Talrand vs Jon Irenicus",
+"sub": "10 rounds",
+"cmds": [
+"Talrand, Sky Summoner",
+"Jon Irenicus, Shattered One"
+]
+},
+{
+"file": "zaxara-vs-berta.json",
+"title": "Zaxara vs Berta",
+"sub": "10 rounds",
+"cmds": [
+"Zaxara, the Exemplary",
+"Berta, Wise Extrapolator"
+]
+},
+{
+"file": "cats-vs-reyav-master-smith.json",
+"title": "Arahbo vs Reyav",
+"sub": "9 rounds",
+"cmds": [
+"Arahbo, Roar of the World",
+"Reyav, Master Smith"
+]
+},
+{
+"file": "hylda-vs-yshtola.json",
+"title": "Hylda of the Icy Crown vs Y'shtola",
+"sub": "15 rounds",
+"cmds": [
+"Hylda of the Icy Crown",
+"Y'shtola, Night's Blessed"
+]
+},
+{
+"file": "purphoros-vs-sai.json",
+"title": "Purphoros vs Sai",
+"sub": "9 rounds",
+"cmds": [
+"Purphoros, God of the Forge",
+"Sai, Master Thopterist"
+]
+},
+{
+"file": "sythis-vs-uril.json",
+"title": "Sythis vs Uril",
+"sub": "8 rounds",
+"cmds": [
+"Sythis, Harvest's Hand",
+"Uril, the Miststalker"
+]
+},
+{
+"file": "baru-vs-zaxara.json",
+"title": "Baru vs Zaxara",
+"sub": "12 rounds",
+"cmds": [
+"Baru, Wurmspeaker",
+"Zaxara, the Exemplary"
+]
+},
+{
+"file": "vito-vs-vivi.json",
+"title": "Vito vs Vivi Ornitier",
+"sub": "9 rounds",
+"cmds": [
+"Vito, Thorn of the Dusk Rose",
+"Vivi Ornitier"
+]
+},
+{
+"file": "atla-vs-smaug.json",
+"title": "Atla Palani vs Smaug the Magnificent",
+"sub": "7 rounds",
+"cmds": [
+"Atla Palani, Nest Tender",
+"Smaug the Magnificent"
+]
+},
+{
+"file": "talrand-vs-baru.json",
+"title": "Talrand vs Baru",
+"sub": "10 rounds",
+"cmds": [
+"Talrand, Sky Summoner",
+"Baru, Wurmspeaker"
+]
+},
+{
+"file": "vivi-vs-smaug.json",
+"title": "Vivi Ornitier vs Smaug the Magnificent",
+"sub": "9 rounds",
+"cmds": [
+"Vivi Ornitier",
+"Smaug the Magnificent"
+]
+},
+{
+"file": "sai-vs-giada-vs-purphoros.json",
+"title": "Sai vs Giada vs Purphoros",
+"sub": "3 players, 6 rounds",
+"cmds": [
+"Sai, Master Thopterist",
+"Giada, Font of Hope",
+"Purphoros, God of the Forge"
+]
+},
+{
+"file": "four-player-pod.json",
+"title": "Atla Palani vs Mazirek vs Uril vs Y'shtola",
+"sub": "4 players, 13 rounds",
+"cmds": [
+"Atla Palani, Nest Tender",
+"Mazirek, Kraul Death Priest",
+"Uril, the Miststalker",
+"Y'shtola, Night's Blessed"
+]
+}
+]
